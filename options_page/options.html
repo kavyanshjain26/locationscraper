@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Location Scraper Settings</title>
+	<link rel="stylesheet" href="../assets/ui-shared.css">
+	<link rel="stylesheet" href="options.css">
+	<script src="../assets/jquery-3.7.1.min.js"></script>
+	<script src="../scripts/Config.js"></script>
+	<script src="options_page.js"></script>
+</head>
+<body class="ws-options-page">
+	<div class="options-shell">
+		<header class="options-header">
+			<div class="options-brand">
+				<div class="options-mark">WS</div>
+				<div>
+					<p class="ws-section-label">Location Scraper</p>
+					<h1 class="options-title">Settings</h1>
+					<p class="options-subtitle">Choose where your saved setups and collected data should live.</p>
+				</div>
+			</div>
+			<div id="saveStatusBadge" class="ws-status-pill">Loading settings...</div>
+		</header>
+
+		<form id="storage_configuration" class="options-grid">
+			<section class="settings-card ws-panel">
+				<div class="ws-panel-header compact">
+					<div>
+						<p class="ws-section-label">Storage</p>
+						<h2 class="ws-panel-title">Where should data be stored?</h2>
+						<p class="ws-panel-subtitle">Local storage is the easiest option. Use database connections only when you need shared or external storage.</p>
+					</div>
+				</div>
+
+				<div class="form-group controller">
+					<label for="storageType">Storage mode</label>
+					<select name="storageType" id="storageType" class="form-control">
+						<option value="local">Local storage</option>
+						<option value="mysql">MySQL service</option>
+						<option value="couchdb">CouchDB</option>
+					</select>
+					<p class="help-block">Pick the simplest option that matches how you want to save and reuse your data.</p>
+				</div>
+
+				<div class="storage-card" data-storage-group="local">
+					<h3>Local storage</h3>
+					<p>Everything stays inside your browser profile on this device. This is best for quick setup and personal use.</p>
+				</div>
+
+				<div class="storage-card hidden" data-storage-group="couchdb">
+					<h3>CouchDB connection</h3>
+					<p>Use this when your workflows and collected data should be stored in a CouchDB server.</p>
+					<div class="form-group couchdb">
+						<label for="sitemapDb">Setup database URL</label>
+						<input type="text" class="form-control" name="sitemapDb" id="sitemapDb" placeholder="https://example.com/scraper-sitemaps/">
+						<p class="help-block">This database stores saved workflow definitions.</p>
+					</div>
+					<div class="form-group couchdb">
+						<label for="dataDb">Collected data base URL</label>
+						<input type="text" class="form-control" id="dataDb" name="dataDb" placeholder="https://example.com/">
+						<p class="help-block">A separate database can be created for each saved workflow under this base URL.</p>
+					</div>
+				</div>
+
+				<div class="storage-card hidden" data-storage-group="mysql">
+					<h3>MySQL service</h3>
+					<p>Use a REST endpoint when your collected data should land in a MySQL-backed service.</p>
+					<div class="form-group mysql">
+						<label for="mysqlDB">REST endpoint</label>
+						<input type="text" class="form-control" id="mysqlDB" name="mysqlDB" placeholder="https://example.com/api">
+						<p class="help-block">Enter the base URL for your MySQL service.</p>
+					</div>
+					<div class="form-group mysql">
+						<label for="mysqlSitemap">Workflow table name</label>
+						<input type="text" class="form-control" id="mysqlSitemap" name="mysqlSitemap" placeholder="sitemap">
+						<p class="help-block">This table stores your saved workflow definitions.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="settings-card ws-panel">
+				<div class="ws-panel-header compact">
+					<div>
+						<p class="ws-section-label">Advanced</p>
+						<h2 class="ws-panel-title">Starter selector template</h2>
+						<p class="ws-panel-subtitle">Only edit this when you want new projects to begin with a custom default field list.</p>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="defaultSitemap">Default template JSON</label>
+					<textarea name="defaultSitemap" id="defaultSitemap" class="form-control" rows="20"></textarea>
+					<p class="help-block">This JSON is used as the starter template for new saved workflows.</p>
+				</div>
+			</section>
+
+			<aside class="tips-card ws-panel">
+				<p class="ws-section-label">Tips</p>
+				<h2 class="ws-panel-title">Recommended defaults</h2>
+				<div class="tip-list">
+					<div class="tip-item">
+						<strong>Start simple</strong>
+						<span>Local storage is the fastest way to get the extension working.</span>
+					</div>
+					<div class="tip-item">
+						<strong>Use database options later</strong>
+						<span>Only connect CouchDB or MySQL when you need shared storage, syncing, or server-side workflows.</span>
+					</div>
+					<div class="tip-item">
+						<strong>Keep the template valid JSON</strong>
+						<span>If the template cannot be parsed, it will not be saved.</span>
+					</div>
+				</div>
+				<div class="options-actions">
+					<button id="saveSettingsBtn" type="submit" class="btn btn-primary">Save settings</button>
+				</div>
+			</aside>
+		</form>
+	</div>
+</body>
+</html>
+

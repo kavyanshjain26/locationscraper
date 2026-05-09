@@ -1,0 +1,66 @@
+{
+	"manifest_version": 3,
+	"version": "0.4.1",
+	"name": "Location Scraper",
+	"short_name": "Location Scraper",
+	"description": "Advanced tool for data extraction from websites. Features MySQL support, Anti Lazy-Loading, CMD/Terminal integration, and JS filtering.",
+	"permissions": [
+		"tabs",
+		"notifications",
+		"storage",
+		"unlimitedStorage",
+		"downloads",
+		"scripting",
+		"sidePanel",
+		"webNavigation"
+	],
+	"host_permissions": [
+		"<all_urls>"
+	],
+	"icons": {
+		"16": "assets/images/icon16.png",
+		"48": "assets/images/icon48.png",
+		"128": "assets/images/icon128.png"
+	},
+	"action": {
+		"default_icon": {
+			"19": "assets/images/icon19.png",
+			"38": "assets/images/icon38.png"
+		},
+		"default_title": "Location Scraper"
+	},
+	"side_panel": {
+		"default_path": "sidebar/sidebar.html"
+	},
+	"options_ui": {
+		"page": "options_page/options.html",
+		"open_in_tab": true
+	},
+	"background": {
+		"service_worker": "background/service_worker.js",
+		"type": "module"
+	},
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"assets/images/icon16.png",
+				"assets/images/icon48.png",
+				"assets/images/icon128.png",
+				"assets/images/icon19.png",
+				"assets/images/icon38.png",
+				"sandbox/datafilter-evaluator.html",
+				"sandbox/datafilter-evaluator.js"
+			],
+			"matches": ["<all_urls>"]
+		}
+	],
+	"sandbox": {
+		"pages": [
+			"sandbox/datafilter-evaluator.html"
+		]
+	},
+	"content_security_policy": {
+		"extension_pages": "script-src 'self'; object-src 'self'",
+		"sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; object-src 'self'"
+	}
+}

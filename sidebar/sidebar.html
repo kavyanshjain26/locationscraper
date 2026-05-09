@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Location Scraper</title>
+	<link rel="stylesheet" href="../assets/ui-shared.css">
+	<link rel="stylesheet" href="sidebar.css">
+</head>
+<body class="ws-sidebar-page">
+	<div class="app-shell">
+		<main class="main-canvas">
+			<section id="modePromptCard" class="mode-prompt-card hidden" aria-live="assertive">
+				<div class="mode-prompt-eyebrow" id="modePromptEyebrow">Location Scraper</div>
+				<h2 class="mode-prompt-title" id="modePromptTitle">Please confirm</h2>
+				<p class="mode-prompt-message" id="modePromptMessage"></p>
+				<div class="mode-prompt-actions">
+					<button id="modePromptCancelBtn" class="btn btn-default" type="button">Cancel</button>
+					<button id="modePromptOkBtn" class="btn btn-primary" type="button">Continue</button>
+				</div>
+			</section>
+
+			<section id="modeLoadingState" class="mode-loading hidden" aria-live="polite">
+				<span class="mode-loading-spinner" aria-hidden="true"></span>
+				<p id="modeLoadingText" class="mode-loading-text">Preparing this mode...</p>
+			</section>
+
+
+			<section id="homeScreen" class="home-screen" aria-label="How do you want to scrape?">
+				<header class="workspace-hero" aria-label="Workspace overview">
+					<p class="workspace-hero-kicker">Location Scraper</p>
+					<h1 class="workspace-hero-title">Collect location data with fewer dead ends.</h1>
+					<p class="workspace-hero-copy">Pick a workflow, review the preview, and export clean location rows from the active page.</p>
+				</header>
+				<div class="home-meta-row">
+					<span class="home-meta-label">Get Started</span>
+					<button id="homeHelpBtn" class="view-help-btn" title="Open help and settings" aria-label="Open help and settings">?</button>
+				</div>
+				<div class="home-header-copy">
+					<h2 class="home-title">Choose your workflow</h2>
+					<p class="home-copy">Pick one path to start collecting location data.</p>
+				</div>
+				<div class="home-mode-grid" role="list">
+					<button class="home-mode-card" data-home-mode="manual" type="button" role="listitem">
+						<span class="home-mode-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-mode-svg" focusable="false" aria-hidden="true">
+								<circle cx="10" cy="10" r="5.5"></circle>
+								<path d="M14 14l6 6"></path>
+								<path d="M10 7v6"></path>
+								<path d="M7 10h6"></path>
+							</svg>
+						</span>
+						<span class="home-mode-content">
+							<span class="home-mode-title">Manual Picker</span>
+							<span class="home-mode-desc">Manually select item cards and fields on the page.</span>
+						</span>
+					</button>
+					<button class="home-mode-card" data-home-mode="state_links" type="button" role="listitem">
+						<span class="home-mode-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-mode-svg" focusable="false" aria-hidden="true">
+								<rect x="3" y="4" width="5" height="5"></rect>
+								<rect x="16" y="4" width="5" height="5"></rect>
+								<rect x="16" y="15" width="5" height="5"></rect>
+								<path d="M8 6.5h8"></path>
+								<path d="M18.5 9v6"></path>
+							</svg>
+						</span>
+						<span class="home-mode-content">
+							<span class="home-mode-title">State Links</span>
+							<span class="home-mode-desc">Automatically crawl state, city, and location level links.</span>
+						</span>
+					</button>
+					<button class="home-mode-card" data-home-mode="drop_links" type="button" role="listitem">
+						<span class="home-mode-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-mode-svg" focusable="false" aria-hidden="true">
+								<rect x="4" y="4" width="16" height="16" rx="2"></rect>
+								<path d="M8 9h8"></path>
+								<path d="M8 12h8"></path>
+								<path d="M8 15h5"></path>
+								<path d="M16 14l2 2 2-2"></path>
+							</svg>
+						</span>
+						<span class="home-mode-content">
+							<span class="home-mode-title">Dropdown</span>
+							<span class="home-mode-desc">Pick dropdown filters and scrape the resulting location list.</span>
+						</span>
+					</button>
+					<button class="home-mode-card home-mode-card--wip" data-home-mode="map_pins" type="button" role="listitem" disabled aria-disabled="true">
+						<span class="home-mode-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-mode-svg" focusable="false" aria-hidden="true">
+								<path d="M12 2.5c-3.5 0-6.3 2.8-6.3 6.3 0 4.7 6.3 12.7 6.3 12.7s6.3-8 6.3-12.7c0-3.5-2.8-6.3-6.3-6.3z"></path>
+								<circle cx="12" cy="8.8" r="2.3"></circle>
+							</svg>
+						</span>
+						<span class="home-mode-content">
+							<span class="home-mode-title-row">
+								<span class="home-mode-title">Map Pins</span>
+								<span class="home-mode-wip-badge" aria-label="Work in progress">WIP</span>
+							</span>
+							<span class="home-mode-desc">Extract locations from interactive map markers and pin clusters.</span>
+						</span>
+					</button>
+					<button class="home-mode-card home-mode-card--wip" data-home-mode="search_box" type="button" role="listitem" disabled aria-disabled="true">
+						<span class="home-mode-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-mode-svg" focusable="false" aria-hidden="true">
+								<circle cx="10.5" cy="10.5" r="5.5"></circle>
+								<path d="M14.5 14.5l5 5"></path>
+								<path d="M7.5 10.5h6"></path>
+							</svg>
+						</span>
+						<span class="home-mode-content">
+							<span class="home-mode-title-row">
+								<span class="home-mode-title">Search Box</span>
+								<span class="home-mode-wip-badge" aria-label="Work in progress">WIP</span>
+							</span>
+							<span class="home-mode-desc">Sweep a search field with ZIPs or cities and collect the results.</span>
+						</span>
+					</button>
+				</div>
+				<section class="home-target-section" aria-label="Scraping target">
+					<p class="home-target-label">Scraping Target</p>
+					<div class="home-target-card">
+						<span class="home-target-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="home-target-svg" focusable="false" aria-hidden="true">
+								<path d="M10.5 13.5L13.5 10.5"></path>
+								<path d="M8.5 15.5a3 3 0 010-4.2l2-2a3 3 0 014.2 0"></path>
+								<path d="M15.5 8.5a3 3 0 010 4.2l-2 2a3 3 0 01-4.2 0"></path>
+							</svg>
+						</span>
+						<p id="homeTargetHost" class="home-target-host">No active website</p>
+					</div>
+				</section>
+			</section>
+
+			<section id="detailView" class="detail-view hidden">
+				<div id="detailNavRow" class="detail-nav-row">
+					<button id="backHomeBtn" class="btn btn-link btn-back-home" type="button">Back to Home</button>
+					<button id="detailHelpBtn" class="view-help-btn" title="Open help and settings" aria-label="Open help and settings">?</button>
+				</div>
+				<section class="detail-context-card" aria-label="Workspace context">
+					<p class="detail-context-label">Mode workspace</p>
+					<p class="detail-context-copy">You can switch modes at any time. Progress is preserved for the active tab.</p>
+				</section>
+
+				<section class="mode-switch" id="modeSwitch" aria-label="Choose mode">
+					<div class="mode-segment">
+						<button class="mode-chip" data-mode="manual" aria-pressed="true">Manual Picker</button>
+						<button class="mode-chip" data-mode="state_links" aria-pressed="false">State Links</button>
+						<button class="mode-chip" data-mode="drop_links" aria-pressed="false">Dropdown</button>
+					</div>
+				</section>
+
+				<section id="stateLinksGuide" class="state-links-guide hidden" aria-label="State Links workflow">
+					<div id="stateLinksSetupTabs" class="state-links-setup-tabs" role="tablist" aria-label="State Links setup mode">
+						<button id="stateLinksTabAutomatic" class="state-links-setup-tab" data-state-links-setup-mode="automatic" type="button" role="tab" aria-selected="true">Automatic</button>
+						<button id="stateLinksTabManual" class="state-links-setup-tab" data-state-links-setup-mode="manual" type="button" role="tab" aria-selected="false">Manual</button>
+					</div>
+
+					<section id="stateLinksStepOneSection" class="state-links-step">
+						<div class="state-links-step-head">
+							<h3 id="stateLinksStepOneTitle" class="state-links-step-title">1. Link Selection</h3>
+						</div>
+						<div class="state-links-source-card">
+							<div class="state-links-source-row">
+								<span id="stateLinksSourceLabel" class="state-links-source-label">Source Identifier</span>
+							</div>
+							<p class="state-links-source-copy">
+								Identify the parent container holding the geographic state directory links.
+							</p>
+							<button id="stateLinksSelectBtn" class="btn btn-primary state-links-select-btn" type="button">
+								Select Link
+							</button>
+						</div>
+					</section>
+
+					<div id="stateLinksFlowSteps" class="state-links-flow-steps hidden" aria-live="polite"></div>
+
+					<section class="state-links-step">
+						<div class="state-links-step-head">
+							<h3 id="stateLinksStepTwoTitle" class="state-links-step-title">2. Run Status</h3>
+						</div>
+						<div class="state-links-status-card">
+							<p id="stateLinksStatusEyebrow" class="state-links-status-eyebrow">Ready</p>
+							<p id="stateLinksStageText" class="state-links-stage-text hidden"></p>
+							<div id="stateLinksManualDecisionBlock" class="state-links-manual-decision hidden">
+								<p id="stateLinksManualDecisionQuestion" class="state-links-manual-decision-question">
+									Are level 2 links visible, or are location cards visible now?
+								</p>
+								<div class="state-links-manual-decision-actions">
+									<button id="stateLinksManualNextLevelBtn" class="btn btn-default" type="button">Level links visible</button>
+									<button id="stateLinksManualLocationVisibleBtn" class="btn btn-primary" type="button">Location visible</button>
+								</div>
+							</div>
+							<div id="dropdownInlinePromptBlock" class="state-links-manual-decision dropdown-inline-prompt hidden">
+								<p id="dropdownInlinePromptEyebrow" class="state-links-status-eyebrow">Dropdown mode</p>
+								<p id="dropdownInlinePromptTitle" class="state-links-manual-decision-question">Please confirm</p>
+								<p id="dropdownInlinePromptMessage" class="state-links-status-sub"></p>
+								<div class="state-links-manual-decision-actions">
+									<button id="dropdownInlinePromptCancelBtn" class="btn btn-default" type="button">Cancel</button>
+									<button id="dropdownInlinePromptOkBtn" class="btn btn-primary" type="button">Continue</button>
+								</div>
+							</div>
+							<div class="state-links-metric-row">
+								<span id="stateLinksMetricLabelPrimary" class="state-links-metric-label">Links identified</span>
+								<strong id="stateLinksLinksCount" class="state-links-metric-value">0</strong>
+							</div>
+							<div class="state-links-progress-track">
+								<span id="stateLinksProgressFill" class="state-links-progress-fill"></span>
+							</div>
+							<div class="state-links-metric-row">
+								<span id="stateLinksMetricLabelSecondary" class="state-links-metric-label">Locations collected</span>
+								<strong id="stateLinksLocationsCount" class="state-links-metric-value">0</strong>
+							</div>
+							<p id="stateLinksStatusMain" class="state-links-status-main">Ready to run on this page.</p>
+							<p id="stateLinksStatusSub" class="state-links-status-sub"></p>
+							<p id="stateLinksStatusLive" class="state-links-status-live"></p>
+							<div id="stateLinksManualPreview" class="state-links-manual-preview hidden">
+								<div class="preview-head state-links-preview-head">
+									<p id="stateLinksPreviewCountLabel" class="preview-count">Showing 0 records</p>
+									<button id="stateLinksAddFieldBtn" class="btn btn-link preview-map-btn" type="button">Add field</button>
+								</div>
+								<div class="table-wrap">
+									<table id="stateLinksPreviewTable">
+										<thead id="stateLinksPreviewHead"></thead>
+										<tbody id="stateLinksPreviewBody"></tbody>
+									</table>
+								</div>
+								<div class="btn-row btn-row-end state-links-preview-actions">
+									<button id="stateLinksPreviewTryAgainBtn" class="btn btn-default" type="button">Reset</button>
+									<button id="stateLinksPreviewDoneBtn" class="btn btn-primary" type="button">Done</button>
+								</div>
+							</div>
+							<div class="state-links-status-actions">
+								<button id="stateLinksPauseResumeBtn" class="btn btn-default" type="button">Pause</button>
+								<button id="stateLinksCancelBtn" class="btn btn-default" type="button">Cancel</button>
+							</div>
+							<div id="stateLinksPausePreview" class="pause-preview hidden">
+								<p id="stateLinksPausePreviewLabel" class="pause-preview-label">Last 10 of 0 records collected</p>
+								<div class="table-wrap">
+									<table class="pause-preview-table">
+										<thead id="stateLinksPausePreviewHead"></thead>
+										<tbody id="stateLinksPausePreviewBody"></tbody>
+									</table>
+								</div>
+							</div>
+							<div id="stateLinksDownloadActions" class="state-links-status-downloads hidden">
+								<p class="state-links-export-label">Export as</p>
+								<button id="stateLinksDownloadCsvBtn" class="btn btn-default" type="button">CSV</button>
+								<button id="stateLinksDownloadXlsxBtn" class="btn btn-default" type="button">Excel</button>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section id="dropdownGuide" class="mode-guide hidden" aria-label="Dropdown steps">
+					<h3 class="mode-guide-title">Dropdown Steps</h3>
+					<div class="mode-guide-card">
+						<div class="mode-guide-step">1. Pick dropdown controls</div>
+						<p class="mode-guide-copy">Select dropdown inputs used to filter locations on the page.</p>
+					</div>
+					<div class="mode-guide-card">
+						<div class="mode-guide-step">2. Confirm apply action</div>
+						<p class="mode-guide-copy">If needed, pick the GO/Search button used after changing dropdown values.</p>
+					</div>
+					<div class="mode-guide-card">
+						<div class="mode-guide-step">3. Run and collect</div>
+						<p class="mode-guide-copy">Run the mode to iterate dropdown combinations and scrape result rows.</p>
+					</div>
+				</section>
+
+				<section id="autoModePanel" class="auto-mode-panel hidden">
+					<div class="auto-mode-header">
+						<strong id="autoModeTitle" class="auto-mode-title">State Links</strong>
+						<span id="modeRunnerBadge" class="mode-runner-badge">Ready</span>
+					</div>
+					<p id="modeRunnerHint" class="auto-mode-copy">Use Start collection to begin scraping on the current page.</p>
+					<p id="modeRunnerStatus" class="auto-mode-status" aria-live="polite"></p>
+					<div id="dropdownRunControls" class="mode-run-controls hidden">
+						<button id="dropdownRunBtn" class="btn btn-primary" type="button">Start collection</button>
+						<button id="dropdownStopBtn" class="btn btn-default" type="button">Cancel</button>
+					</div>
+					<div id="modeInstructionCard" class="mode-session-card hidden">
+						<div class="mode-session-card-title">Pick Instruction</div>
+						<p id="modeInstructionText" class="mode-session-text"></p>
+					</div>
+					<div id="modeStatusCard" class="mode-session-status-card hidden">
+						<div class="mode-session-status-head">
+							<strong>Location Scraper</strong>
+							<span id="modeSessionBadge" class="mode-session-status-pill">Running</span>
+						</div>
+						<div class="mode-session-status-bar">
+							<span id="modeSessionProgress"></span>
+						</div>
+						<p id="modeSessionMain" class="mode-session-main"></p>
+						<p id="modeSessionSub" class="mode-session-sub"></p>
+						<p id="modeSessionLive" class="mode-session-live"></p>
+						<div id="modeSessionActionRow" class="mode-session-actions">
+							<button id="modePauseBtn" class="btn btn-default" type="button">Pause</button>
+							<button id="modeCancelBtn" class="btn btn-default" type="button">Cancel</button>
+						</div>
+						<div id="modePausePreview" class="pause-preview hidden">
+							<p id="modePausePreviewLabel" class="pause-preview-label">Last 10 of 0 records collected</p>
+							<div class="table-wrap">
+								<table class="pause-preview-table">
+									<thead id="modePausePreviewHead"></thead>
+									<tbody id="modePausePreviewBody"></tbody>
+								</table>
+							</div>
+						</div>
+						<div id="modeDownloadActions" class="mode-session-downloads hidden">
+							<p class="state-links-export-label">Export as</p>
+							<button id="modeDownloadCsvBtn" class="btn btn-default" type="button">CSV</button>
+							<button id="modeDownloadXlsxBtn" class="btn btn-default" type="button">Excel</button>
+						</div>
+					</div>
+					<div id="modeNoticeCard" class="mode-session-card hidden">
+						<div class="mode-session-card-title">Notice</div>
+						<p id="modeNoticeText" class="mode-session-text"></p>
+					</div>
+				</section>
+
+				<div id="manualWizardRoot" class="step-stack">
+					<section class="step" data-step="dataSetup">
+						<button class="step-head" data-open="dataSetup" type="button">
+							<div class="step-title-row">
+								<span class="step-index" id="mark-dataSetup">1</span>
+								<span class="step-title-wrap">
+									<span class="step-title">Data Setup</span>
+									<span class="step-description">Select one location card to identify the data structure.</span>
+								</span>
+							</div>
+							<span class="step-state" id="state-dataSetup">To do</span>
+						</button>
+						<div class="step-body" id="body-dataSetup">
+							<div class="manual-mode-tabs" id="manualModeToggle" role="tablist" aria-label="Extraction mode">
+								<button type="button" id="manualModeLocationsBtn" class="manual-mode-tab active" data-manual-mode="locations" role="tab" aria-selected="true">Locations</button>
+								<button type="button" id="manualModeGeneralBtn" class="manual-mode-tab" data-manual-mode="general" role="tab" aria-selected="false">General <span class="beta-badge">Beta</span></button>
+							</div>
+							<p class="hint manual-mode-desc" id="manualModeDesc">Extracts business name and address for each card.</p>
+							<p class="prompt hidden" id="dataPrompt">Select one location card.</p>
+							<div class="btn-row" id="dataSetupStartRow">
+								<button id="selectCardBtn" class="btn btn-primary select-card-btn" type="button">Select location card</button>
+							</div>
+							<p class="hint data-setup-note" id="cardsFoundText">Hover over the element you want to extract as a repeating pattern.</p>
+							<div class="preview-wrap hidden" id="previewWrap">
+								<div class="preview-head">
+									<p class="preview-count" id="previewCountLabel">Showing 0 records</p>
+									<button id="addFieldBtn" class="btn btn-link preview-map-btn" type="button" disabled>Add field</button>
+								</div>
+								<div class="manual-add-field-prompt hidden" id="addFieldPromptWrap">
+									<label class="manual-add-field-label" for="addFieldNameInput">New column name</label>
+									<input id="addFieldNameInput" class="manual-add-field-input" type="text" maxlength="60" placeholder="e.g. Phone number" />
+									<p class="hint hidden" id="addFieldPromptError"></p>
+									<div class="btn-row manual-add-field-actions">
+										<button id="addFieldPromptCancelBtn" class="btn btn-default btn-compact" type="button">Cancel</button>
+										<button id="addFieldPromptConfirmBtn" class="btn btn-primary btn-compact" type="button">Confirm</button>
+									</div>
+								</div>
+								<div class="table-wrap">
+									<table id="previewTable">
+										<thead id="previewHead"></thead>
+										<tbody id="previewBody"></tbody>
+									</table>
+								</div>
+							</div>
+							<div class="btn-row btn-row-end hidden" id="dataSetupActions">
+								<button id="tryAgainBtn" class="btn btn-default" type="button">Reset</button>
+								<button id="doneSelectingBtn" class="btn btn-primary" type="button" disabled>Done</button>
+							</div>
+						</div>
+					</section>
+
+					<section class="step" data-step="paginationScroll">
+						<button class="step-head" data-open="paginationScroll" type="button">
+							<div class="step-title-row">
+								<span class="step-index" id="mark-paginationScroll">2</span>
+								<span class="step-title-wrap">
+									<span class="step-title">Pagination &amp; Scrolling</span>
+									<span class="step-description">Set the pagination sequence before full collection.</span>
+								</span>
+							</div>
+							<span class="step-state" id="state-paginationScroll">To do</span>
+						</button>
+						<div class="step-body" id="body-paginationScroll">
+							<div class="pagination-shell">
+								<div class="pagination-shell-head">
+									<p class="pagination-shell-title">Pagination &amp; Scroll</p>
+									<p class="pagination-shell-copy">Set the pagination sequence before full collection.</p>
+								</div>
+								<div class="pagination-shell-body">
+									<div class="pagination-decision-box">
+										<div class="pagination-question-row">
+											<p class="pagination-question-prompt">Is there pagination on this page?</p>
+											<div class="help-tip-anchor">
+												<button class="help-dot" type="button" aria-label="What is pagination?">?</button>
+												<div class="help-tip">Pagination means using Next or page numbers to see more results.</div>
+											</div>
+										</div>
+										<div class="pagination-choice-grid">
+											<button id="paginationYesBtn" class="pagination-choice-btn" type="button">Yes</button>
+											<button id="paginationNoBtn" class="pagination-choice-btn" type="button">No</button>
+										</div>
+									</div>
+									<div id="paginationNoState" class="pagination-no-state hidden">
+										<p class="pagination-no-title">No pagination selected</p>
+										<p class="hint">We will scrape the current page only and move to step 3.</p>
+									</div>
+									<div id="paginationSelectionPanel" class="pagination-selection-panel hidden">
+										<div class="pagination-select-card hidden" id="assistBox">
+											<div class="pagination-select-row">
+												<div class="pagination-select-icon" aria-hidden="true">
+													<svg viewBox="0 0 24 24" class="pagination-select-svg" focusable="false" aria-hidden="true">
+														<circle cx="10" cy="10" r="5.5"></circle>
+														<path d="M14 14l6 6"></path>
+														<path d="M10 7v6"></path>
+														<path d="M7 10h6"></path>
+													</svg>
+												</div>
+												<div>
+													<p class="pagination-select-title" id="paginationPrompt">Select pagination button</p>
+													<p class="hint" id="assistHint">Click the "Next" or "Load more" button once to record it.</p>
+												</div>
+											</div>
+											<button id="selectPaginationBtn" class="btn btn-default select-pagination-btn" type="button">Select from page</button>
+										</div>
+										<p class="hint pagination-hint-line" id="paginationHint">Click Select from page to begin.</p>
+										<div id="paginationRecordedBox" class="pagination-recorded-strip hidden">
+											<span class="pagination-recorded-icon" aria-hidden="true">
+												<svg viewBox="0 0 24 24" class="pagination-recorded-svg" focusable="false" aria-hidden="true">
+													<path d="M10.5 13.5L13.5 10.5"></path>
+													<path d="M8.5 15.5a3 3 0 010-4.2l2-2a3 3 0 014.2 0"></path>
+													<path d="M15.5 8.5a3 3 0 010 4.2l-2 2a3 3 0 01-4.2 0"></path>
+												</svg>
+											</span>
+											<p class="hint" id="paginationTypeText">Type: Unknown</p>
+											<button id="changePaginationTypeBtn" class="btn btn-link btn-link-inline" type="button">Change type</button>
+										</div>
+										<div class="btn-row pagination-test-row">
+											<button id="testPaginationBtn" class="btn btn-primary pagination-test-btn" type="button">Test and continue</button>
+										</div>
+									</div>
+									<details id="paginationAdvancedPanel" class="advanced-panel pagination-advanced-panel">
+										<summary>Manual Strategy</summary>
+										<div class="strategy-grid chip-row">
+											<button class="chip" data-strategy="nextLink" type="button">Next Link</button>
+											<button class="chip" data-strategy="clickMore" type="button">Click More</button>
+											<button class="chip" data-strategy="numbered" type="button">Numbered</button>
+										</div>
+									</details>
+								</div>
+							</div>
+							<div class="assist-box hidden" id="paginationMoveConfirmBox">
+								<p class="hint" id="paginationMoveConfirmText">Did the page move to the next set of results?</p>
+								<div class="btn-row">
+									<button id="paginationMoveYesBtn" class="btn btn-default" type="button">Yes</button>
+									<button id="paginationMoveNoBtn" class="btn btn-default" type="button">No</button>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<section class="step" data-step="scrape">
+						<button class="step-head" data-open="scrape" type="button">
+							<div class="step-title-row">
+								<span class="step-index" id="mark-scrape">3</span>
+								<span class="step-title-wrap">
+									<span class="step-title">Scrape &amp; Execution</span>
+									<span class="step-description">Run, pause, and export scraping results.</span>
+								</span>
+							</div>
+							<span class="step-state" id="state-scrape">To do</span>
+						</button>
+						<div class="step-body" id="body-scrape">
+							<div class="scrape-execution-card">
+								<div class="scrape-metric">
+									<div class="scrape-metric-row">
+										<span class="scrape-metric-label">Pages scraped</span>
+										<span class="scrape-metric-value" id="scrapePagesText">0 / 20</span>
+									</div>
+									<div class="scrape-progress-track">
+										<div class="scrape-progress-fill" id="scrapeProgressFill"></div>
+									</div>
+								</div>
+								<div class="scrape-metric">
+									<div class="scrape-metric-row">
+										<span class="scrape-metric-label">Locations collected</span>
+										<span class="scrape-metric-value" id="scrapeLocationsText">0</span>
+									</div>
+									<div class="scrape-progress-track scrape-locations-track">
+										<div class="scrape-progress-fill scrape-locations-fill" id="scrapeLocationsProgressFill"></div>
+									</div>
+								</div>
+								<div class="scrape-estimate" id="scrapeEtaText">Estimated time remaining: --</div>
+								<div class="btn-row scrape-start-row">
+									<button id="startScrapeBtn" class="btn btn-primary scrape-start-btn" type="button">Start collection</button>
+								</div>
+							</div>
+							<div class="btn-row btn-row-run-controls hidden" id="scrapeRunControls">
+								<button id="scrapePauseBtn" class="btn btn-default scrape-run-btn" type="button">Pause</button>
+								<button id="scrapeCancelBtn" class="btn btn-default scrape-run-btn" type="button">Cancel</button>
+							</div>
+							<div id="scrapePausePreview" class="pause-preview hidden">
+								<p id="scrapePausePreviewLabel" class="pause-preview-label">Paused</p>
+								<div class="table-wrap">
+									<table class="pause-preview-table">
+										<thead id="scrapePausePreviewHead"></thead>
+										<tbody id="scrapePausePreviewBody"></tbody>
+									</table>
+								</div>
+							</div>
+							<div class="scrape-export-section">
+								<p class="scrape-export-label">Export as</p>
+								<div class="btn-row hidden" id="scrapeExportControls">
+									<button id="exportCsvBtn" class="btn btn-default scrape-export-btn" type="button">CSV</button>
+									<button id="exportXlsxBtn" class="btn btn-default scrape-export-btn" type="button">Excel</button>
+								</div>
+							</div>
+							<p class="hint" id="scrapeRunStatus"></p>
+							<p class="hint hidden" id="scrapeStorageWarning"></p>
+							<p class="hint" id="scrapeHint">Ready to run on this page.</p>
+						</div>
+					</section>
+				</div>
+			</section>
+		</main>
+	</div>
+	<script src="../assets/xlsx.full.min.js"></script>
+	<script src="../shared/constants-browser.js"></script>
+	<script src="sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+	"runtimeMessages": [
+		"setCurrentChildURLs",
+		"getCurrentChildURLs",
+		"createSitemap",
+		"saveSitemap",
+		"deleteSitemap",
+		"getAllSitemaps",
+		"sitemapExists",
+		"findSitemap",
+		"getSitemapData",
+		"scrapeSitemap",
+		"previewSelectorData",
+		"backgroundScriptCall"
+	],
+	"contentMessages": [
+		"extractData",
+		"previewSelectorData",
+		"contentScriptCall",
+		"notice",
+		"pingContentEnv"
+	],
+	"internalMessages": [
+		"__ls_runtime_request",
+		"__ls_runtime_response",
+		"__ls_runtime_ready",
+		"__ls_runtime_ping",
+		"__ls_log_event",
+		"__ls_get_logs",
+		"__ls_state_changed",
+		"__ls_manual_frame_activity",
+		"pingRuntime"
+	],
+	"sidebarMessages": [
+		"worker_health",
+		"sidebar_init",
+		"sidebar_get_state",
+		"sidebar_update_state",
+		"sidebar_subscribe_state",
+		"wizard_restore_test_page",
+		"mode_start",
+		"mode_cancel",
+		"mode_status"
+	],
+	"selectionMessages": [
+		"selection_start",
+		"selection_pick",
+		"selection_preview_matches",
+		"selection_clear",
+		"selection_apply_to_selector"
+	],
+	"paginationMessages": [
+		"pagination_detect",
+		"pagination_advance",
+		"pagination_override",
+		"pagination_reset"
+	],
+	"runControlMessages": [
+		"scrape_pause",
+		"scrape_resume",
+		"scrape_cancel",
+		"scrape_status",
+		"scrape_get_partial_rows"
+	],
+	"logMessages": [
+		"logs_get_recent",
+		"logs_clear"
+	],
+	"compatibilityMessages": [
+		"lsDownloadFile"
+	]
+}
+

@@ -1,0 +1,8 @@
+# Ignore development and test artifacts when packaging the extension.
+**/test/**
+**/*.spec.js
+**/.travis.yml
+**/karma.conf.js
+**/test-main.js
+tests/**
+docs/**
